@@ -1,0 +1,28 @@
+<h3 class="text-center">Обратная связь</h3>
+    [[!FormIt?
+        &hooks=`recaptcha,email`
+        &emailTpl=`emailTpl`
+        &emailTo=`[[+contacts.postEmail.value]]`
+        &emailFrom=`[[++emailsender]]`
+        &emailSubject = `Обращение с сайта - перезвоните`
+        &emailFromName=`[[++site_name]]`
+        &validate=`name:required,phone:required`
+        &submitVar=`form1`
+        &placeholderPrefix=`cb.`
+    ]]
+    <form action="" method="POST" data-formit-ajax-token="[[!+cb.ajaxToken]]">
+        <input type="hidden" name="form1" value="1">
+        <div class="form-row mt-32">
+            <label>ФИО</label>
+            <input type="text" placeholder="Ваше имя" name="name" value="[[!+fi.name]]"  required>
+            <span class="error">[[!+fi.error.name]]</span>
+        </div>
+        <div class="form-row mt-24">
+            <label>Номер телефона</label>
+            <input type="tel" placeholder="+7 900 900 99 99" name="phone" value="[[!+fi.phone]]" required>
+            <span class="error">[[!+fi.error.phone]]</span>
+        </div>
+        <button type="submit" class="btn blue-btn">Отправить</button>
+        [[+formit.recaptcha_html]]
+        [[!+cb.error.recaptcha]]
+    </form>
